@@ -1,0 +1,143 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # API Gateway
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+    metrics_path: '/metrics'
+
+  # Phase 1
+  - job_name: 'tenant-service'
+    static_configs:
+      - targets: ['host.docker.internal:8001']
+    metrics_path: '/metrics'
+
+  - job_name: 'auth-service'
+    static_configs:
+      - targets: ['host.docker.internal:8002']
+    metrics_path: '/metrics'
+
+  - job_name: 'user-service'
+    static_configs:
+      - targets: ['host.docker.internal:8003']
+    metrics_path: '/metrics'
+
+  - job_name: 'product-service'
+    static_configs:
+      - targets: ['host.docker.internal:8004']
+    metrics_path: '/metrics'
+
+  # Phase 2
+  - job_name: 'inventory-service'
+    static_configs:
+      - targets: ['host.docker.internal:8005']
+    metrics_path: '/metrics'
+
+  - job_name: 'cart-service'
+    static_configs:
+      - targets: ['host.docker.internal:8006']
+    metrics_path: '/metrics'
+
+  - job_name: 'pricing-service'
+    static_configs:
+      - targets: ['host.docker.internal:8007']
+    metrics_path: '/metrics'
+
+  - job_name: 'order-service'
+    static_configs:
+      - targets: ['host.docker.internal:8008']
+    metrics_path: '/metrics'
+
+  - job_name: 'payment-service'
+    static_configs:
+      - targets: ['host.docker.internal:8009']
+    metrics_path: '/metrics'
+
+  - job_name: 'shipping-service'
+    static_configs:
+      - targets: ['host.docker.internal:8010']
+    metrics_path: '/metrics'
+
+  # Phase 3
+  - job_name: 'search-service'
+    static_configs:
+      - targets: ['host.docker.internal:8011']
+    metrics_path: '/metrics'
+
+  - job_name: 'size-service'
+    static_configs:
+      - targets: ['host.docker.internal:8012']
+    metrics_path: '/metrics'
+
+  - job_name: 'review-service'
+    static_configs:
+      - targets: ['host.docker.internal:8013']
+    metrics_path: '/metrics'
+
+  # Phase 4
+  - job_name: 'notification-service'
+    static_configs:
+      - targets: ['host.docker.internal:8014']
+    metrics_path: '/metrics'
+
+  - job_name: 'loyalty-service'
+    static_configs:
+      - targets: ['host.docker.internal:8015']
+    metrics_path: '/metrics'
+
+  - job_name: 'recommendation-service'
+    static_configs:
+      - targets: ['host.docker.internal:8016']
+    metrics_path: '/metrics'
+
+  # Phase 5
+  - job_name: 'cms-service'
+    static_configs:
+      - targets: ['host.docker.internal:8017']
+    metrics_path: '/metrics'
+
+  - job_name: 'analytics-service'
+    static_configs:
+      - targets: ['host.docker.internal:8018']
+    metrics_path: '/metrics'
+
+  - job_name: 'admin-service'
+    static_configs:
+      - targets: ['host.docker.internal:8019']
+    metrics_path: '/metrics'
+
+  - job_name: 'store-locator-service'
+    static_configs:
+      - targets: ['host.docker.internal:8020']
+    metrics_path: '/metrics'
+
+  - job_name: 'support-service'
+    static_configs:
+      - targets: ['host.docker.internal:8021']
+    metrics_path: '/metrics'
+
+  # Infrastructure
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis-exporter:9121']
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']
