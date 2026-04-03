@@ -584,6 +584,14 @@ services:
       - support-service
 
   # ── Monitoring ────────────────────────────────────────────────────────────────
+
+  blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: fp_blackbox
+    restart: unless-stopped
+    ports:
+      - "9115:9115"
+
   prometheus:
     image: prom/prometheus:latest
     container_name: fp_prometheus
