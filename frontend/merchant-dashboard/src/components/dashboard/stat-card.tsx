@@ -1,6 +1,5 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { LucideIcon, TrendingUp, TrendingDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LucideIcon } from 'lucide-react'
 
 interface StatCardProps {
   title: string
@@ -8,31 +7,39 @@ interface StatCardProps {
   change?: string
   changeType?: 'positive' | 'negative' | 'neutral'
   icon: LucideIcon
+  iconBg?: string
   iconColor?: string
 }
 
-export function StatCard({ title, value, change, changeType = 'neutral', icon: Icon, iconColor = 'bg-gray-100' }: StatCardProps) {
+export function StatCard({ title, value, change, changeType = 'neutral', icon: Icon, iconBg = '#EEF2FF', iconColor = '#6366F1' }: StatCardProps) {
   return (
-    <Card>
-      <CardContent className="pt-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-medium text-gray-500">{title}</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
-            {change && (
-              <p className={cn('mt-1 text-xs font-medium',
-                changeType === 'positive' ? 'text-green-600' :
-                changeType === 'negative' ? 'text-red-600' : 'text-gray-500'
-              )}>
-                {change}
-              </p>
-            )}
-          </div>
-          <div className={cn('rounded-xl p-3', iconColor)}>
-            <Icon className="h-6 w-6 text-gray-700" />
-          </div>
+    <div className="rounded-2xl p-5 transition-shadow hover:shadow-md"
+      style={{background: 'var(--surface)', border: '1px solid var(--border)'}}>
+      <div className="flex items-start justify-between">
+        <div className="flex-1 min-w-0">
+          <p className="text-xs font-medium uppercase tracking-wider truncate" style={{color: 'var(--text-3)'}}>
+            {title}
+          </p>
+          <p className="text-2xl font-bold mt-2 font-display" style={{color: 'var(--text-1)'}}>
+            {value}
+          </p>
+          {change && (
+            <div className={cn(
+              'flex items-center gap-1 mt-2 text-xs font-medium',
+              changeType === 'positive' ? 'text-emerald-600' :
+              changeType === 'negative' ? 'text-red-500' : 'text-gray-500'
+            )}>
+              {changeType === 'positive' && <TrendingUp className="h-3 w-3" />}
+              {changeType === 'negative' && <TrendingDown className="h-3 w-3" />}
+              {change}
+            </div>
+          )}
         </div>
-      </CardContent>
-    </Card>
+        <div className="h-11 w-11 rounded-xl flex items-center justify-center flex-shrink-0 ml-3"
+          style={{background: iconBg}}>
+          <Icon className="h-5 w-5" style={{color: iconColor}} />
+        </div>
+      </div>
+    </div>
   )
 }
