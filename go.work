@@ -1,0 +1,23 @@
+go 1.25.0
+
+use (
+	./services/api-gateway
+	./services/auth-service
+	./services/inventory-service
+	./services/product-service
+	./services/tenant-service
+	./services/user-service
+	./services/cart-service
+	./services/pricing-service
+	./services/order-service
+	./services/payment-service
+	./services/shipping-service
+	./services/size-service
+	./services/review-service
+	./services/search-service
+	./services/notification-service
+	./services/loyalty-service
+	./services/recommendation-service
+	./services/cms-service
+	./shared
+)
